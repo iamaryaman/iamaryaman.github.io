@@ -1,0 +1,3 @@
+.count { display: inline-flex; }
+.count-window { display: block; height: 1lh; clip-path: inset(0 -.2em); }
+.count-reel, .count-reel > span { display: block; }

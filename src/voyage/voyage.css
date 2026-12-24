@@ -1,0 +1,85 @@
+.voyage { position: relative; z-index: 1; }
+.chapter { position: relative; padding: 18vh var(--gutter); }
+
+.route { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.route svg { position: absolute; inset: 0; fill: none; stroke: rgb(246 249 251 / .22); stroke-width: 1; }
+.route .route-ink { stroke: var(--orange); stroke-width: 1.75; }
+.waypoint { position: absolute; width: 0; height: 0; pointer-events: none; }
+.chapter > *:not(.sea-mark, .waypoint) { position: relative; z-index: 1; }
+
+.hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1fr minmax(17rem, 24rem); align-items: center; padding-top: 24vh; padding-bottom: 6vh; }
+/* Aryaman's own name has its own typeface; every other heading uses --display. */
+.hero .name { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 500; font-size: clamp(3.8rem, 9.2vw, 10.2rem); line-height: .94; letter-spacing: -.05em; }
+.hero .name-small { font: inherit; letter-spacing: inherit; }
+.hero-role { font-family: var(--serif); font-style: italic; font-size: clamp(1.7rem, 2.8vw, 2.8rem); min-height: 1.6em; margin-top: 1.2rem; }
+.hero-right { display: grid; gap: 1.5rem; justify-items: start; font-size: 1.25rem; font-weight: 500; }
+.hero-note { font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
+
+.about { min-height: 190vh; display: flex; flex-direction: column; justify-content: space-between; gap: 30vh; }
+.about-statement { font-size: clamp(2.2rem, 5.4vw, 5.6rem); line-height: 1.06; letter-spacing: -.025em; font-weight: 600; max-width: 17ch; text-wrap: balance; }
+.facts { display: grid; grid-template-columns: 1.9fr repeat(4, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); }
+.facts dt { font-family: var(--display); font-weight: 500; font-size: clamp(3rem, 5.7vw, 6rem); line-height: 1; letter-spacing: -.05em; }
+.facts dd { margin-top: .8rem; max-width: 24ch; }
+
+.chapter-text { max-width: 43rem; display: grid; gap: 1.6rem; justify-items: start; }
+.chapter-text .name { font-size: clamp(3.2rem, 6.7vw, 7rem); }
+.chapter-role { color: #dceaf3; text-shadow: 0 0 14px rgb(4 18 31 / .55); }
+.chapter-lead { font-family: var(--serif); font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1.22; }
+.honour { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2.4rem; align-items: center; margin-top: .6rem; }
+.honour > div:last-child { display: grid; gap: 1.6rem; justify-items: start; }
+.story { min-height: 160vh; display: flex; align-items: center; }
+.results { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; width: max-content; max-width: min(52rem, 100vw - 2 * var(--gutter)); }
+.chapter-text p { text-wrap: pretty; }
+.results dt { font-family: var(--display); font-weight: 500; font-size: clamp(1.9rem, 2.9vw, 2.8rem); line-height: 1.1; letter-spacing: -.035em; }
+
+.win { display: grid; grid-template: 'strip award' 1fr 'strip glasses' 1fr / auto minmax(0, 1fr); column-gap: clamp(3rem, 10vw, 10rem); padding-block: 22vh; }
+.win .strip { grid-area: strip; width: clamp(15rem, 23vw, 22rem); margin-left: clamp(0rem, 3vw, 4rem); }
+.win-award { grid-area: award; align-self: center; }
+.win-glasses { grid-area: glasses; align-self: center; }
+.win-text { display: grid; gap: 1.6rem; justify-items: start; }
+.win-text .name { font-size: clamp(3.2rem, 7.4vw, 8rem); }
+.win-text .name-small { font-size: .38em; margin-bottom: .12em; }
+.win-text p { max-width: 34rem; font-size: 1.2rem; text-shadow: 0 0 16px rgb(2 12 30 / .9), 0 0 4px rgb(2 12 30 / .6); }
+
+.voices { display: grid; justify-items: start; padding-block: 16vh 24vh; }
+.voices-head { margin-bottom: 7vh; }
+.voices-head .name { font-size: clamp(3.4rem, 9.6vw, 11rem); }
+.voices-head .name-small { font-size: .42em; }
+.voices-body { width: 100%; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 5.5rem); margin-bottom: 7vh; text-shadow: 0 0 16px rgb(2 12 30 / .9); }
+.voices-intro { font-size: 1.25rem; }
+.voices h3 { font-family: var(--display); font-weight: 500; font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.1; letter-spacing: -.04em; margin-bottom: .6rem; }
+.voices-award { color: var(--sky); font-weight: 500; margin-top: .6rem; }
+
+/* One stretch of open sea between the facts and Zomakarb, with the quote at its centre. */
+.chapter.about { padding-bottom: 0; }
+.chapter.quote { height: 60vh; min-height: 20rem; display: grid; place-items: center; text-align: center; padding-block: 0; }
+#zomakarb { min-height: 0; padding-block: 0 42vh; }
+.quote blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(2.2rem, 4.6vw, 4.8rem); line-height: 1.12; letter-spacing: -.02em; max-width: 13em; text-wrap: balance; }
+.button-row { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.surface { padding-top: 22vh; padding-bottom: 2.5rem; display: grid; gap: 12vh; }
+.surface .name { font-size: clamp(3rem, 10vw, 11.5rem); }
+.surface-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-weight: 500; text-shadow: 0 0 12px rgb(2 12 30 / .8), 0 0 3px rgb(2 12 30 / .5); }
+.surface-end ul { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
+.surface-end a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+@media (max-width: 820px) {
+  /* No free column on a phone, so the course runs along the right edge. */
+  .waypoint { left: 97.5% !important; }
+  .chapter { padding-block: 14vh; }
+  .hero { grid-template-columns: 1fr; align-content: space-between; padding-top: 13vh; padding-bottom: 5vh; }
+  .hero .name { font-size: clamp(3.6rem, 21vw, 7.6rem); }
+  .hero-right { font-size: 1.12rem; gap: 1.1rem; }
+  .about { min-height: 160vh; }
+  .facts { grid-template-columns: 1fr 1fr; gap: 2.2rem 1rem; }
+  .facts > :first-child { grid-column: 1 / -1; }
+  .chapter-text .name { font-size: clamp(2.8rem, 14vw, 5rem); }
+  .honour { grid-template-columns: 8.6rem minmax(0, 1fr); gap: 1.4rem; }
+  .win { grid-template: 'award' 'strip' 'glasses' / minmax(0, 1fr); row-gap: 9vh; padding-block: 16vh; }
+  .win .strip { width: 15.5rem; margin: 0; justify-self: center; }
+  .win-text .name { font-size: 15vw; }
+  .voices { padding-block: 8vh 16vh; }
+  .voices-head .name { font-size: 17vw; }
+  .voices-body { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; }
+  .surface .name { font-size: 11.6vw; }
+}

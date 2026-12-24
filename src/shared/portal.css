@@ -1,0 +1,17 @@
+.portal { position: fixed; z-index: 15; inset: 0 0 auto; height: 100vh; overflow: hidden; background: var(--abyss); }
+.scene { position: absolute; inset: 0; background: linear-gradient(160deg, #3f7ea4, #174766 45%, #0b2136 80%); }
+.scene img { width: 100%; height: 100%; object-fit: cover; }
+.scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(6 10 16 / .38), rgb(6 10 16 / .1) 30%, rgb(6 10 16 / .3) 55%, rgb(6 10 16 / .68)); }
+
+.zoom { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+/* One white print, several shots: the rim and the gaps between shots are the same white. */
+.strip { --gap: clamp(11px, 1vw, 16px); display: grid; gap: var(--gap); padding: var(--gap) var(--gap) calc(var(--gap) * 2.6); background: #fff; border-radius: 2px; rotate: -1.6deg; box-shadow: 0 2px 4px rgb(2 12 24 / .25), 0 26px 60px rgb(2 12 24 / .42); }
+.strip .zoom { width: 100%; aspect-ratio: 1; }
+.zoom-window { display: block; width: 100%; height: 100%; overflow: hidden; }
+.zoom img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.2,.8,.2,1); }
+.zoom:hover img { scale: 1.04; }
+.zoom-view { position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; border: 0; padding: 0; background: none; overflow: hidden; cursor: zoom-out; }
+.zoom-view::backdrop { background: none; }
+.zoom-shade { position: absolute; inset: 0; background: rgb(4 18 31 / .9); }
+.zoom-view img { position: absolute; max-width: none; object-fit: cover; background: #fff; }
+.zoom-view button { position: absolute; top: 1.2rem; right: var(--gutter); }

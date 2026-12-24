@@ -46,3 +46,28 @@ package-lock.json
 .env
 .env.local
 .env.*.local
+
+# ========================
+# Build output (built by the deploy workflow)
+# ========================
+dist/
+
+# ========================
+# Local agent setup
+# ========================
+.claude/
+
+# ========================
+# Earlier footage kept locally
+# ========================
+media/black-sails/
+media/other-backgrounds/
+
+# ========================
+# Full-size originals kept locally (the site uses the copies in public/)
+# ========================
+media/delhi-police-commendation.jpg
+media/delhi-police-plaque.jpg
+media/founders.jpg
+media/founding-four.jpg
+media/mbcl-glasses.jpg

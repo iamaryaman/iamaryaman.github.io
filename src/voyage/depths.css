@@ -1,0 +1,27 @@
+.depths { position: relative; min-height: 112vh; }
+.doors { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; z-index: 1; }
+.doors li { position: absolute; transform: translate(-50%, -50%); }
+.doors li:nth-child(1) { left: 25%; top: 24%; }
+.doors li:nth-child(2) { left: 73%; top: 20%; }
+.doors li:nth-child(3) { left: 45%; top: 51%; }
+.doors li:nth-child(4) { left: 19%; top: 78%; }
+.doors li:nth-child(5) { left: 76%; top: 76%; }
+.doors a { display: block; text-align: center; color: var(--white); transition: color .35s, opacity .35s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.doors .name { font-size: clamp(2.4rem, 5vw, 5.4rem); line-height: .84; letter-spacing: -.02em; }
+/* The projects keep the site's first lettering: a serif italic over loud condensed capitals. */
+.doors .name-small { font-family: var(--serif); font-style: italic; font-size: .72em; line-height: .95; letter-spacing: -.02em; }
+.doors .name-big { font-family: var(--sans); font-stretch: 66%; font-weight: 850; font-style: italic; text-transform: uppercase; }
+.doors .name-big { white-space: nowrap; }
+.door-note { display: block; margin-top: .7rem; font-size: 1.05rem; font-weight: 500; text-shadow: 0 0 14px #020c1e, 0 0 4px #020c1e; }
+@media (hover: hover) {
+  .doors:hover a { opacity: .45; }
+  .doors a:hover, .doors a:focus-visible { opacity: 1; color: var(--orange); transform: scale(1.09); }
+}
+@media (max-width: 820px) {
+  .doors { display: flex; flex-direction: column; justify-content: center; gap: clamp(1rem, 3.4svh, 2.2rem); padding: 4.5rem var(--gutter) 1.5rem; }
+  .doors li, .doors li:nth-child(n) { position: static; transform: none; }
+  .doors li:nth-child(odd) { align-self: flex-start; }
+  .doors li:nth-child(even) { align-self: flex-end; }
+  .doors .name { font-size: clamp(2rem, min(11vw, 6.2svh), 3.4rem); }
+  .door-note { font-size: .95rem; margin-top: .35rem; }
+}
